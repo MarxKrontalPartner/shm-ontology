@@ -1,18 +1,14 @@
 @prefix : <https://example.org/mkp/monitoring#> .
-@prefix ifc: <https://example.org/mkp/ifc#> .
-@prefix mkp: <https://example.org/mkp/core#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xml: <http://www.w3.org/XML/1998/namespace> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix struct: <https://example.org/mkp/structures#> .
 @base <https://example.org/mkp/monitoring#> .
 
 <https://example.org/mkp/monitoring> rdf:type owl:Ontology ;
-                                      rdfs:comment "OWL/Turtle-Ontologie abgeleitet aus Django-Modellen fuer Monitoring-Projekte, Messsysteme, Massnahmen, Sensoren, Kanaele und Datenendpunkte."@de ;
-                                      rdfs:label "Monitoring-Ontologie"@de ;
+                                      rdfs:label "shm-ontology"@en ;
                                       owl:versionInfo "0.1.0" .
 
 #################################################################
@@ -114,7 +110,7 @@ xsd:JSON rdf:type rdfs:Datatype .
 ###  https://example.org/mkp/monitoring#StructureComponentVariant_StructureComponent
 :StructureComponentVariant_StructureComponent rdf:type owl:ObjectProperty ;
                                               rdfs:domain :StructureComponentVariant ;
-                                              rdfs:range struct:StructureComponent .
+                                              rdfs:range <https://w3id.org/asbingowl/core#Bauteil> .
 
 
 ###  https://example.org/mkp/monitoring#StructurePart_StructureComponentGroup
@@ -126,7 +122,7 @@ xsd:JSON rdf:type rdfs:Datatype .
 ###  https://example.org/mkp/monitoring#belongsTo
 :belongsTo rdf:type owl:ObjectProperty ;
            rdfs:domain :Sensor ;
-           rdfs:range struct:StructureComponent ;
+           rdfs:range <https://w3id.org/asbingowl/core#Bauteil> ;
            rdfs:isDefinedBy "https://annegoebels.github.io/asb/core/#toc" .
 
 
@@ -154,24 +150,21 @@ xsd:JSON rdf:type rdfs:Datatype .
 #################################################################
 
 ###  https://example.org/mkp/monitoring#MeasurementSystem_Operator
-:MeasurementSystem_Operator rdf:type owl:DatatypeProperty ,
-                                     owl:FunctionalProperty ;
+:MeasurementSystem_Operator rdf:type owl:DatatypeProperty ;
                             rdfs:domain :MeasurementSystem ;
                             rdfs:range xsd:string ;
                             rdfs:label "MeasurementSystem_Operator"@en .
 
 
 ###  https://example.org/mkp/monitoring#Measurement_Objective
-:Measurement_Objective rdf:type owl:DatatypeProperty ,
-                                owl:FunctionalProperty ;
+:Measurement_Objective rdf:type owl:DatatypeProperty ;
                        rdfs:domain :Measurement ;
                        rdfs:range xsd:string ;
                        rdfs:label "Measurement_Objective"@en .
 
 
 ###  https://example.org/mkp/monitoring#MonitoringProject_Contractor
-:MonitoringProject_Contractor rdf:type owl:DatatypeProperty ,
-                                       owl:FunctionalProperty ;
+:MonitoringProject_Contractor rdf:type owl:DatatypeProperty ;
                               rdfs:domain :MonitoringProject ;
                               rdfs:range xsd:string ;
                               rdfs:label "MonitoringProject_Contractor"@en .
@@ -380,9 +373,9 @@ xsd:JSON rdf:type rdfs:Datatype .
                                    ] .
 
 
-###  https://example.org/mkp/structures#StructureComponent
-struct:StructureComponent rdf:type owl:Class ;
-                          rdfs:label "StructureComponent"@en .
+###  https://w3id.org/asbingowl/core#Bauteil
+<https://w3id.org/asbingowl/core#Bauteil> rdf:type owl:Class ;
+                                          rdfs:label "StructureComponent"@en .
 
 
 #################################################################
