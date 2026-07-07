@@ -15,6 +15,10 @@
 #    Datatypes
 #################################################################
 
+###  http://www.w3.org/2001/XMLSchema#IFC
+xsd:IFC rdf:type rdfs:Datatype .
+
+
 ###  http://www.w3.org/2001/XMLSchema#JSON
 xsd:JSON rdf:type rdfs:Datatype .
 
@@ -23,205 +27,155 @@ xsd:JSON rdf:type rdfs:Datatype .
 #    Object Properties
 #################################################################
 
-###  https://example.org/mkp/monitoring#Asset_BridgeStructure
-:Asset_BridgeStructure rdf:type owl:ObjectProperty ;
-                       rdfs:domain :Asset ;
-                       rdfs:range :BridgeStructure .
+###  https://example.org/mkp/monitoring#Channel_Channel
+:Channel_Channel rdf:type owl:ObjectProperty ;
+                 rdfs:domain :Channel ;
+                 rdfs:range :Channel ;
+                 rdfs:label "isDerivedFrom"@en .
 
 
-###  https://example.org/mkp/monitoring#Asset_IfcFile
-:Asset_IfcFile rdf:type owl:ObjectProperty ;
-               rdfs:domain :Asset ;
-               rdfs:range :IfcFile .
+###  https://example.org/mkp/monitoring#Channel_Measurement
+:Channel_Measurement rdf:type owl:ObjectProperty ;
+                     rdfs:domain :Channel ;
+                     rdfs:range :Measurement ;
+                     rdfs:label "belongsTo"@en .
 
 
-###  https://example.org/mkp/monitoring#Asset_MonitoringProjekt
-:Asset_MonitoringProjekt rdf:type owl:ObjectProperty ;
-                         rdfs:domain :Asset ;
-                         rdfs:range :MonitoringProject .
-
-
-###  https://example.org/mkp/monitoring#BridgeStructure_StructurePart
-:BridgeStructure_StructurePart rdf:type owl:ObjectProperty ;
-                               rdfs:domain :BridgeStructure ;
-                               rdfs:range :StructurePart .
+###  https://example.org/mkp/monitoring#Channel_Sensor
+:Channel_Sensor rdf:type owl:ObjectProperty ;
+                rdfs:domain :Channel ;
+                rdfs:range :Sensor ;
+                rdfs:label "belongsTo"@en .
 
 
 ###  https://example.org/mkp/monitoring#MeasurementSystem_MeasurementSystemStatus
 :MeasurementSystem_MeasurementSystemStatus rdf:type owl:ObjectProperty ;
-                                           rdfs:domain :MeasurementSystem ;
-                                           rdfs:range :MeasurementSystemStatus .
+                                           rdfs:domain :MeasurementSystemStatus ;
+                                           rdfs:range :MeasurementSystem ;
+                                           rdfs:label "belongsTo"@en .
 
 
-###  https://example.org/mkp/monitoring#MeasurementSystem_Sensor
-:MeasurementSystem_Sensor rdf:type owl:ObjectProperty ;
-                          rdfs:domain :MeasurementSystem ;
-                          rdfs:range :Sensor .
+###  https://example.org/mkp/monitoring#MeasurementSystem_MonitoringProject
+:MeasurementSystem_MonitoringProject rdf:type owl:ObjectProperty ;
+                                     rdfs:domain :MeasurementSystem ;
+                                     rdfs:range :MonitoringProject ;
+                                     rdfs:label "belongsTo"@en .
 
 
-###  https://example.org/mkp/monitoring#Measurement_Channel
-:Measurement_Channel rdf:type owl:ObjectProperty ;
-                     rdfs:domain :Measurement ;
-                     rdfs:range :Channel .
+###  https://example.org/mkp/monitoring#Measurement_MonitoringProject
+:Measurement_MonitoringProject rdf:type owl:ObjectProperty ;
+                               rdfs:domain :Measurement ;
+                               rdfs:range :MonitoringProject ;
+                               rdfs:label "belongsTo"@en .
 
 
-###  https://example.org/mkp/monitoring#MonitoringProject_IfcFile
-:MonitoringProject_IfcFile rdf:type owl:ObjectProperty ;
-                           rdfs:domain :MonitoringProject ;
-                           rdfs:range :IfcFile .
-
-
-###  https://example.org/mkp/monitoring#MonitoringProject_Measurement
-:MonitoringProject_Measurement rdf:type owl:ObjectProperty ;
-                               rdfs:domain :MonitoringProject ;
-                               rdfs:range :Measurement .
-
-
-###  https://example.org/mkp/monitoring#MonitoringProject_MeasurementSystem
-:MonitoringProject_MeasurementSystem rdf:type owl:ObjectProperty ;
-                                     rdfs:domain :MonitoringProject ;
-                                     rdfs:range :MeasurementSystem .
+###  https://example.org/mkp/monitoring#MonitoringProjekt_DataEndpoint
+:MonitoringProjekt_DataEndpoint rdf:type owl:ObjectProperty ;
+                                rdfs:domain :MonitoringProject ;
+                                rdfs:range :DataEndpoint ;
+                                rdfs:label "hasA"@en .
 
 
 ###  https://example.org/mkp/monitoring#MonitotingProject_MonitoringProjectStatus
 :MonitotingProject_MonitoringProjectStatus rdf:type owl:ObjectProperty ;
-                                           rdfs:domain :MonitoringProject ;
-                                           rdfs:range :MonitoringProjectStatus .
+                                           rdfs:domain :MonitoringProjectStatus ;
+                                           rdfs:range :MonitoringProject ;
+                                           rdfs:label "belongsTo"@en .
 
 
-###  https://example.org/mkp/monitoring#Sensor_Channel
-:Sensor_Channel rdf:type owl:ObjectProperty ;
-                rdfs:domain :Sensor ;
-                rdfs:range :Channel .
+###  https://example.org/mkp/monitoring#Sensor_MeasurementSystem
+:Sensor_MeasurementSystem rdf:type owl:ObjectProperty ;
+                          rdfs:domain :Sensor ;
+                          rdfs:range :MeasurementSystem ;
+                          rdfs:label "isPartOf"@en .
 
 
-###  https://example.org/mkp/monitoring#StructureComponentGroup_StructureComponentType
-:StructureComponentGroup_StructureComponentType rdf:type owl:ObjectProperty ;
-                                                rdfs:domain :StructureComponentGroup ;
-                                                rdfs:range :StructurComponentType .
-
-
-###  https://example.org/mkp/monitoring#StructureComponentType_StructureComponentVariant
-:StructureComponentType_StructureComponentVariant rdf:type owl:ObjectProperty ;
-                                                  rdfs:domain :StructurComponentType ;
-                                                  rdfs:range :StructureComponentVariant .
-
-
-###  https://example.org/mkp/monitoring#StructureComponentVariant_StructureComponent
-:StructureComponentVariant_StructureComponent rdf:type owl:ObjectProperty ;
-                                              rdfs:domain :StructureComponentVariant ;
-                                              rdfs:range <https://w3id.org/asbingowl/core#Bauteil> .
-
-
-###  https://example.org/mkp/monitoring#StructurePart_StructureComponentGroup
-:StructurePart_StructureComponentGroup rdf:type owl:ObjectProperty ;
-                                       rdfs:domain :StructurePart ;
-                                       rdfs:range :StructureComponentGroup .
-
-
-###  https://example.org/mkp/monitoring#belongsTo
-:belongsTo rdf:type owl:ObjectProperty ;
-           rdfs:domain :Sensor ;
-           rdfs:range <https://w3id.org/asbingowl/core#Bauteil> ;
-           rdfs:isDefinedBy "https://annegoebels.github.io/asb/core/#toc" .
-
-
-###  https://example.org/mkp/monitoring#configuresDataApiFor
-:configuresDataApiFor rdf:type owl:ObjectProperty ;
-                      rdfs:domain :DataEndpoint ;
-                      rdfs:range :MonitoringProject .
-
-
-###  https://example.org/mkp/monitoring#derivedFrom
-:derivedFrom rdf:type owl:ObjectProperty ;
-             owl:inverseOf :hasDerived ;
-             rdfs:domain :Channel ;
-             rdfs:range :Channel .
-
-
-###  https://example.org/mkp/monitoring#hasDerived
-:hasDerived rdf:type owl:ObjectProperty ;
-            rdfs:domain :Channel ;
-            rdfs:range :Channel .
+###  https://example.org/mkp/monitoring#Sensor_StructureComponent
+:Sensor_StructureComponent rdf:type owl:ObjectProperty ;
+                           rdfs:domain :Sensor ;
+                           rdfs:range <https://w3id.org/asbingowl/core#Bauteil> ;
+                           rdfs:label "isLocatedOn"@en .
 
 
 #################################################################
 #    Data properties
 #################################################################
 
-###  https://example.org/mkp/monitoring#MeasurementSystem_Operator
-:MeasurementSystem_Operator rdf:type owl:DatatypeProperty ;
-                            rdfs:domain :MeasurementSystem ;
-                            rdfs:range xsd:string ;
-                            rdfs:label "MeasurementSystem_Operator"@en .
+###  https://example.org/mkp/monitoring#hasContractor
+:hasContractor rdf:type owl:DatatypeProperty ;
+               rdfs:domain :MonitoringProject ;
+               rdfs:range xsd:string ;
+               rdfs:label "hasContractor"@en .
 
 
-###  https://example.org/mkp/monitoring#Measurement_Objective
-:Measurement_Objective rdf:type owl:DatatypeProperty ;
-                       rdfs:domain :Measurement ;
-                       rdfs:range xsd:string ;
-                       rdfs:label "Measurement_Objective"@en .
+###  https://example.org/mkp/monitoring#hasIfcAttribute
+:hasIfcAttribute rdf:type owl:DatatypeProperty ;
+                 rdfs:domain :Channel ,
+                             :Measurement ,
+                             :MeasurementSystem ,
+                             :MonitoringProject ,
+                             :Sensor ;
+                 rdfs:range xsd:JSON ;
+                 rdfs:comment "Additional attributes can be passed dynamically as JSON."@de ;
+                 rdfs:label "hasIfcAttribute"@en .
 
 
-###  https://example.org/mkp/monitoring#MonitoringProject_Contractor
-:MonitoringProject_Contractor rdf:type owl:DatatypeProperty ;
-                              rdfs:domain :MonitoringProject ;
-                              rdfs:range xsd:string ;
-                              rdfs:label "MonitoringProject_Contractor"@en .
+###  https://example.org/mkp/monitoring#hasIfcFile
+:hasIfcFile rdf:type owl:DatatypeProperty ;
+            rdfs:domain :MonitoringProject ;
+            rdfs:range xsd:IFC ;
+            rdfs:label "hasIfcFile"@en .
 
 
-###  https://example.org/mkp/monitoring#has_IfcAttribute
-:has_IfcAttribute rdf:type owl:DatatypeProperty ;
-                  rdfs:domain :Channel ,
-                              :Measurement ,
-                              :MeasurementSystem ,
-                              :MonitoringProject ,
-                              :Sensor ;
-                  rdfs:range xsd:JSON ;
-                  rdfs:comment "Additional attributes can be passed dynamically as JSON."@de ;
-                  rdfs:label "has_IfcAttribute"@en .
+###  https://example.org/mkp/monitoring#hasName
+:hasName rdf:type owl:DatatypeProperty ;
+         rdfs:domain :Channel ,
+                     :Measurement ,
+                     :MeasurementSystem ,
+                     :MonitoringProject ,
+                     :Sensor ;
+         rdfs:range xsd:string ;
+         rdfs:label "hasName"@en .
+
+
+###  https://example.org/mkp/monitoring#hasObjective
+:hasObjective rdf:type owl:DatatypeProperty ;
+              rdfs:domain :Measurement ;
+              rdfs:range xsd:string ;
+              rdfs:label "hasObjective"@en .
+
+
+###  https://example.org/mkp/monitoring#hasOperator
+:hasOperator rdf:type owl:DatatypeProperty ;
+             rdfs:domain :MeasurementSystem ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasOperator"@en .
 
 
 #################################################################
 #    Classes
 #################################################################
 
-###  https://example.org/mkp/monitoring#Asset
-:Asset rdf:type owl:Class ;
-       owl:equivalentClass [ rdf:type owl:Restriction ;
-                             owl:onProperty :Asset_IfcFile ;
-                             owl:minCardinality "0"^^xsd:nonNegativeInteger
-                           ] ,
-                           [ rdf:type owl:Restriction ;
-                             owl:onProperty :Asset_MonitoringProjekt ;
-                             owl:minCardinality "0"^^xsd:nonNegativeInteger
-                           ] ,
-                           [ rdf:type owl:Restriction ;
-                             owl:onProperty :Asset_BridgeStructure ;
-                             owl:cardinality "1"^^xsd:nonNegativeInteger
-                           ] .
-
-
-###  https://example.org/mkp/monitoring#BridgeStructure
-:BridgeStructure rdf:type owl:Class ;
-                 owl:equivalentClass [ rdf:type owl:Restriction ;
-                                       owl:onProperty :BridgeStructure_StructurePart ;
-                                       owl:minCardinality "0"^^xsd:nonNegativeInteger
-                                     ] .
-
-
 ###  https://example.org/mkp/monitoring#Channel
 :Channel rdf:type owl:Class ;
          owl:equivalentClass [ rdf:type owl:Restriction ;
-                               owl:onProperty :derivedFrom ;
+                               owl:onProperty :Channel_Channel ;
                                owl:cardinality "1"^^xsd:nonNegativeInteger
                              ] ,
                              [ rdf:type owl:Restriction ;
-                               owl:onProperty :hasDerived ;
+                               owl:onProperty :Channel_Measurement ;
                                owl:cardinality "1"^^xsd:nonNegativeInteger
                              ] ,
                              [ rdf:type owl:Restriction ;
-                               owl:onProperty :has_IfcAttribute ;
+                               owl:onProperty :Channel_Sensor ;
+                               owl:cardinality "1"^^xsd:nonNegativeInteger
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :hasIfcAttribute ;
+                               owl:minCardinality "0"^^xsd:nonNegativeInteger
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :hasName ;
                                owl:cardinality "1"^^xsd:nonNegativeInteger
                              ] ;
          rdfs:label "Channel"@en .
@@ -232,23 +186,22 @@ xsd:JSON rdf:type rdfs:Datatype .
               rdfs:label "DataEndpoint"@en .
 
 
-###  https://example.org/mkp/monitoring#IfcFile
-:IfcFile rdf:type owl:Class ;
-         rdfs:label "IfcFile"@en .
-
-
 ###  https://example.org/mkp/monitoring#Measurement
 :Measurement rdf:type owl:Class ;
              owl:equivalentClass [ rdf:type owl:Restriction ;
-                                   owl:onProperty :Measurement_Channel ;
-                                   owl:minCardinality "0"^^xsd:nonNegativeInteger
-                                 ] ,
-                                 [ rdf:type owl:Restriction ;
-                                   owl:onProperty :Measurement_Objective ;
+                                   owl:onProperty :Measurement_MonitoringProject ;
                                    owl:cardinality "1"^^xsd:nonNegativeInteger
                                  ] ,
                                  [ rdf:type owl:Restriction ;
-                                   owl:onProperty :has_IfcAttribute ;
+                                   owl:onProperty :hasIfcAttribute ;
+                                   owl:minCardinality "0"^^xsd:nonNegativeInteger
+                                 ] ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty :hasName ;
+                                   owl:cardinality "1"^^xsd:nonNegativeInteger
+                                 ] ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty :hasObjective ;
                                    owl:cardinality "1"^^xsd:nonNegativeInteger
                                  ] ;
              rdfs:label "Measurement"@en .
@@ -257,19 +210,23 @@ xsd:JSON rdf:type rdfs:Datatype .
 ###  https://example.org/mkp/monitoring#MeasurementSystem
 :MeasurementSystem rdf:type owl:Class ;
                    owl:equivalentClass [ rdf:type owl:Restriction ;
-                                         owl:onProperty :MeasurementSystem_Sensor ;
-                                         owl:minCardinality "0"^^xsd:nonNegativeInteger
-                                       ] ,
-                                       [ rdf:type owl:Restriction ;
                                          owl:onProperty :MeasurementSystem_MeasurementSystemStatus ;
                                          owl:cardinality "1"^^xsd:nonNegativeInteger
                                        ] ,
                                        [ rdf:type owl:Restriction ;
-                                         owl:onProperty :MeasurementSystem_Operator ;
+                                         owl:onProperty :MeasurementSystem_MonitoringProject ;
                                          owl:cardinality "1"^^xsd:nonNegativeInteger
                                        ] ,
                                        [ rdf:type owl:Restriction ;
-                                         owl:onProperty :has_IfcAttribute ;
+                                         owl:onProperty :hasIfcAttribute ;
+                                         owl:minCardinality "0"^^xsd:nonNegativeInteger
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty :hasName ;
+                                         owl:cardinality "1"^^xsd:nonNegativeInteger
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty :hasOperator ;
                                          owl:cardinality "1"^^xsd:nonNegativeInteger
                                        ] ;
                    rdfs:label "MeasurementSystem"@en .
@@ -288,15 +245,7 @@ xsd:JSON rdf:type rdfs:Datatype .
 ###  https://example.org/mkp/monitoring#MonitoringProject
 :MonitoringProject rdf:type owl:Class ;
                    owl:equivalentClass [ rdf:type owl:Restriction ;
-                                         owl:onProperty :MonitoringProject_Measurement ;
-                                         owl:minCardinality "0"^^xsd:nonNegativeInteger
-                                       ] ,
-                                       [ rdf:type owl:Restriction ;
-                                         owl:onProperty :MonitoringProject_MeasurementSystem ;
-                                         owl:minCardinality "0"^^xsd:nonNegativeInteger
-                                       ] ,
-                                       [ rdf:type owl:Restriction ;
-                                         owl:onProperty :MonitoringProject_IfcFile ;
+                                         owl:onProperty :MonitoringProjekt_DataEndpoint ;
                                          owl:cardinality "1"^^xsd:nonNegativeInteger
                                        ] ,
                                        [ rdf:type owl:Restriction ;
@@ -304,12 +253,21 @@ xsd:JSON rdf:type rdfs:Datatype .
                                          owl:cardinality "1"^^xsd:nonNegativeInteger
                                        ] ,
                                        [ rdf:type owl:Restriction ;
-                                         owl:onProperty :MonitoringProject_Contractor ;
+                                         owl:onProperty :hasIfcAttribute ;
+                                         owl:minCardinality "0"^^xsd:nonNegativeInteger
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty :hasContractor ;
                                          owl:cardinality "1"^^xsd:nonNegativeInteger
                                        ] ,
                                        [ rdf:type owl:Restriction ;
-                                         owl:onProperty :has_IfcAttribute ;
+                                         owl:onProperty :hasIfcFile ;
                                          owl:cardinality "1"^^xsd:nonNegativeInteger
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty :hasName ;
+                                         owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                         owl:onDataRange owl:rational
                                        ] ;
                    rdfs:label "MonitoringProject"@en .
 
@@ -327,50 +285,22 @@ xsd:JSON rdf:type rdfs:Datatype .
 ###  https://example.org/mkp/monitoring#Sensor
 :Sensor rdf:type owl:Class ;
         owl:equivalentClass [ rdf:type owl:Restriction ;
-                              owl:onProperty :Sensor_Channel ;
+                              owl:onProperty :Sensor_StructureComponent ;
+                              owl:minCardinality "1"^^xsd:nonNegativeInteger
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :Sensor_MeasurementSystem ;
+                              owl:cardinality "1"^^xsd:nonNegativeInteger
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :hasIfcAttribute ;
                               owl:minCardinality "0"^^xsd:nonNegativeInteger
                             ] ,
                             [ rdf:type owl:Restriction ;
-                              owl:onProperty :belongsTo ;
-                              owl:cardinality "1"^^xsd:nonNegativeInteger
-                            ] ,
-                            [ rdf:type owl:Restriction ;
-                              owl:onProperty :has_IfcAttribute ;
+                              owl:onProperty :hasName ;
                               owl:cardinality "1"^^xsd:nonNegativeInteger
                             ] ;
         rdfs:label "Sensor"@en .
-
-
-###  https://example.org/mkp/monitoring#StructurComponentType
-:StructurComponentType rdf:type owl:Class ;
-                       owl:equivalentClass [ rdf:type owl:Restriction ;
-                                             owl:onProperty :StructureComponentType_StructureComponentVariant ;
-                                             owl:minCardinality "0"^^xsd:nonNegativeInteger
-                                           ] .
-
-
-###  https://example.org/mkp/monitoring#StructureComponentGroup
-:StructureComponentGroup rdf:type owl:Class ;
-                         owl:equivalentClass [ rdf:type owl:Restriction ;
-                                               owl:onProperty :StructureComponentGroup_StructureComponentType ;
-                                               owl:minCardinality "0"^^xsd:nonNegativeInteger
-                                             ] .
-
-
-###  https://example.org/mkp/monitoring#StructureComponentVariant
-:StructureComponentVariant rdf:type owl:Class ;
-                           owl:equivalentClass [ rdf:type owl:Restriction ;
-                                                 owl:onProperty :StructureComponentVariant_StructureComponent ;
-                                                 owl:minCardinality "0"^^xsd:nonNegativeInteger
-                                               ] .
-
-
-###  https://example.org/mkp/monitoring#StructurePart
-:StructurePart rdf:type owl:Class ;
-               owl:equivalentClass [ rdf:type owl:Restriction ;
-                                     owl:onProperty :StructurePart_StructureComponentGroup ;
-                                     owl:minCardinality "0"^^xsd:nonNegativeInteger
-                                   ] .
 
 
 ###  https://w3id.org/asbingowl/core#Bauteil
