@@ -77,8 +77,8 @@
                                 rdfs:label "hasA"@en .
 
 
-###  https://example.org/mkp/monitoring#MonitotingProject_MonitoringProjectStatus
-:MonitotingProject_MonitoringProjectStatus rdf:type owl:ObjectProperty ;
+###  https://example.org/mkp/monitoring#MonitoringProject_MonitoringProjectStatus
+:MonitoringProject_MonitoringProjectStatus rdf:type owl:ObjectProperty ;
                                            rdfs:domain :MonitoringProjectStatus ;
                                            rdfs:range :MonitoringProject ;
                                            rdfs:label "belongsTo"@en .
@@ -147,16 +147,16 @@
                   rdfs:label "hasName"@en .
 
 
-###  https://example.org/mkp/monitoring#MonitoringProjekt_IfcAttribute
-:MonitoringProjekt_IfcAttribute rdf:type owl:DatatypeProperty ;
+###  https://example.org/mkp/monitoring#MonitoringProject_IfcAttribute
+:MonitoringProject_IfcAttribute rdf:type owl:DatatypeProperty ;
                                 rdfs:domain :MonitoringProject ;
                                 rdfs:range :JSON ;
                                 rdfs:comment "Additional attributes can be passed dynamically as JSON."@de ;
                                 rdfs:label "hasIfcAttribute"@en .
 
 
-###  https://example.org/mkp/monitoring#MonitoringProjekt_Name
-:MonitoringProjekt_Name rdf:type owl:DatatypeProperty ;
+###  https://example.org/mkp/monitoring#MonitoringProject_Name
+:MonitoringProject_Name rdf:type owl:DatatypeProperty ;
                         rdfs:domain :MonitoringProject ;
                         rdfs:range xsd:string ;
                         rdfs:label "hasName"@en .
@@ -302,15 +302,15 @@
                                          owl:cardinality "1"^^xsd:nonNegativeInteger
                                        ] ,
                                        [ rdf:type owl:Restriction ;
-                                         owl:onProperty :MonitotingProject_MonitoringProjectStatus ;
+                                         owl:onProperty :MonitoringProject_MonitoringProjectStatus ;
                                          owl:cardinality "1"^^xsd:nonNegativeInteger
                                        ] ,
                                        [ rdf:type owl:Restriction ;
-                                         owl:onProperty :MonitoringProjekt_IfcAttribute ;
+                                         owl:onProperty :MonitoringProject_IfcAttribute ;
                                          owl:minCardinality "0"^^xsd:nonNegativeInteger
                                        ] ,
                                        [ rdf:type owl:Restriction ;
-                                         owl:onProperty :MonitoringProjekt_Name ;
+                                         owl:onProperty :MonitoringProject_Name ;
                                          owl:minCardinality "0"^^xsd:nonNegativeInteger
                                        ] ,
                                        [ rdf:type owl:Restriction ;
