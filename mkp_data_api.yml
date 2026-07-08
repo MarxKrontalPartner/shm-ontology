@@ -276,6 +276,12 @@ components:
         name:
           type: string
           maxLength: 255
+        unit:
+          type: string
+          maxLength: 10
+        physical_quantity:
+          type: string
+          maxLength: 50
         topics:
           type: array
           items:
