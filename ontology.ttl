@@ -8,19 +8,20 @@
 @base <https://example.org/mkp/monitoring#> .
 
 <https://example.org/mkp/monitoring> rdf:type owl:Ontology ;
-                                      rdfs:label "shm-ontology"@en ;
+                                      rdfs:comment "Ontology for monitoring in the scope of digital twins."@en ;
+                                      rdfs:label "Monitoring Ontology"@en ;
                                       owl:versionInfo "0.1.0" .
 
 #################################################################
 #    Datatypes
 #################################################################
 
-###  http://www.w3.org/2001/XMLSchema#IFC
-xsd:IFC rdf:type rdfs:Datatype .
+###  https://example.org/mkp/monitoring#IFC
+:IFC rdf:type rdfs:Datatype .
 
 
-###  http://www.w3.org/2001/XMLSchema#JSON
-xsd:JSON rdf:type rdfs:Datatype .
+###  https://example.org/mkp/monitoring#JSON
+:JSON rdf:type rdfs:Datatype .
 
 
 #################################################################
@@ -69,8 +70,8 @@ xsd:JSON rdf:type rdfs:Datatype .
                                rdfs:label "belongsTo"@en .
 
 
-###  https://example.org/mkp/monitoring#MonitoringProjekt_DataEndpoint
-:MonitoringProjekt_DataEndpoint rdf:type owl:ObjectProperty ;
+###  https://example.org/mkp/monitoring#MonitoringProject_DataEndpoint
+:MonitoringProject_DataEndpoint rdf:type owl:ObjectProperty ;
                                 rdfs:domain :MonitoringProject ;
                                 rdfs:range :DataEndpoint ;
                                 rdfs:label "hasA"@en .
@@ -115,7 +116,7 @@ xsd:JSON rdf:type rdfs:Datatype .
                              :MeasurementSystem ,
                              :MonitoringProject ,
                              :Sensor ;
-                 rdfs:range xsd:JSON ;
+                 rdfs:range :JSON ;
                  rdfs:comment "Additional attributes can be passed dynamically as JSON."@de ;
                  rdfs:label "hasIfcAttribute"@en .
 
@@ -123,7 +124,7 @@ xsd:JSON rdf:type rdfs:Datatype .
 ###  https://example.org/mkp/monitoring#hasIfcFile
 :hasIfcFile rdf:type owl:DatatypeProperty ;
             rdfs:domain :MonitoringProject ;
-            rdfs:range xsd:IFC ;
+            rdfs:range :IFC ;
             rdfs:label "hasIfcFile"@en .
 
 
@@ -245,7 +246,7 @@ xsd:JSON rdf:type rdfs:Datatype .
 ###  https://example.org/mkp/monitoring#MonitoringProject
 :MonitoringProject rdf:type owl:Class ;
                    owl:equivalentClass [ rdf:type owl:Restriction ;
-                                         owl:onProperty :MonitoringProjekt_DataEndpoint ;
+                                         owl:onProperty :MonitoringProject_DataEndpoint ;
                                          owl:cardinality "1"^^xsd:nonNegativeInteger
                                        ] ,
                                        [ rdf:type owl:Restriction ;
@@ -266,8 +267,7 @@ xsd:JSON rdf:type rdfs:Datatype .
                                        ] ,
                                        [ rdf:type owl:Restriction ;
                                          owl:onProperty :hasName ;
-                                         owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-                                         owl:onDataRange owl:rational
+                                         owl:cardinality "1"^^xsd:nonNegativeInteger
                                        ] ;
                    rdfs:label "MonitoringProject"@en .
 
