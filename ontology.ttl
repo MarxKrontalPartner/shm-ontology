@@ -10,7 +10,7 @@
 <https://example.org/mkp/monitoring> rdf:type owl:Ontology ;
                                       rdfs:comment "Ontology for monitoring in the scope of digital twins."@en ;
                                       rdfs:label "Monitoring Ontology"@en ;
-                                      owl:versionInfo "0.1.0" .
+                                      owl:versionInfo "1.0.0" .
 
 #################################################################
 #    Datatypes
