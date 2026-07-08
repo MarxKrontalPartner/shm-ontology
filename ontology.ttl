@@ -10,7 +10,7 @@
 <https://example.org/mkp/monitoring> rdf:type owl:Ontology ;
                                       rdfs:comment "Ontology for monitoring in the scope of digital twins."@en ;
                                       rdfs:label "Monitoring Ontology"@en ;
-                                      owl:versionInfo "1.0.0" .
+                                      owl:versionInfo "2.0.0" .
 
 #################################################################
 #    Datatypes
@@ -102,6 +102,81 @@
 #    Data properties
 #################################################################
 
+###  https://example.org/mkp/monitoring#Channel_IfcAttribute
+:Channel_IfcAttribute rdf:type owl:DatatypeProperty ;
+                      rdfs:domain :Channel ;
+                      rdfs:range :JSON ;
+                      rdfs:comment "Additional attributes can be passed dynamically as JSON."@de ;
+                      rdfs:label "hasIfcAttribute"@en .
+
+
+###  https://example.org/mkp/monitoring#Channel_Name
+:Channel_Name rdf:type owl:DatatypeProperty ;
+              rdfs:domain :Channel ;
+              rdfs:range xsd:string ;
+              rdfs:label "hasName"@en .
+
+
+###  https://example.org/mkp/monitoring#MeasurementSystem_IfcAttribute
+:MeasurementSystem_IfcAttribute rdf:type owl:DatatypeProperty ;
+                                rdfs:domain :MeasurementSystem ;
+                                rdfs:range :JSON ;
+                                rdfs:comment "Additional attributes can be passed dynamically as JSON."@de ;
+                                rdfs:label "hasIfcAttribute"@en .
+
+
+###  https://example.org/mkp/monitoring#MeasurementSystem_Name
+:MeasurementSystem_Name rdf:type owl:DatatypeProperty ;
+                        rdfs:domain :MeasurementSystem ;
+                        rdfs:range xsd:string ;
+                        rdfs:label "hasName"@en .
+
+
+###  https://example.org/mkp/monitoring#Measurement_IfcAttribute
+:Measurement_IfcAttribute rdf:type owl:DatatypeProperty ;
+                          rdfs:domain :Measurement ;
+                          rdfs:range :JSON ;
+                          rdfs:comment "Additional attributes can be passed dynamically as JSON."@de ;
+                          rdfs:label "hasIfcAttribute"@en .
+
+
+###  https://example.org/mkp/monitoring#Measurement_Name
+:Measurement_Name rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :Measurement ;
+                  rdfs:range xsd:string ;
+                  rdfs:label "hasName"@en .
+
+
+###  https://example.org/mkp/monitoring#MonitoringProjekt_IfcAttribute
+:MonitoringProjekt_IfcAttribute rdf:type owl:DatatypeProperty ;
+                                rdfs:domain :MonitoringProject ;
+                                rdfs:range :JSON ;
+                                rdfs:comment "Additional attributes can be passed dynamically as JSON."@de ;
+                                rdfs:label "hasIfcAttribute"@en .
+
+
+###  https://example.org/mkp/monitoring#MonitoringProjekt_Name
+:MonitoringProjekt_Name rdf:type owl:DatatypeProperty ;
+                        rdfs:domain :MonitoringProject ;
+                        rdfs:range xsd:string ;
+                        rdfs:label "hasName"@en .
+
+
+###  https://example.org/mkp/monitoring#Sensor_IfcAttribute
+:Sensor_IfcAttribute rdf:type owl:DatatypeProperty ;
+                     rdfs:domain :Sensor ;
+                     rdfs:range :JSON ;
+                     rdfs:comment "Additional attributes can be passed dynamically as JSON."@de ;
+                     rdfs:label "hasIfcAttribute"@en .
+
+
+###  https://example.org/mkp/monitoring#Sensor_Name
+:Sensor_Name rdf:type owl:DatatypeProperty ;
+             rdfs:domain :Sensor ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasName"@en .
+
+
 ###  https://example.org/mkp/monitoring#hasContractor
 :hasContractor rdf:type owl:DatatypeProperty ;
                rdfs:domain :MonitoringProject ;
@@ -109,34 +184,11 @@
                rdfs:label "hasContractor"@en .
 
 
-###  https://example.org/mkp/monitoring#hasIfcAttribute
-:hasIfcAttribute rdf:type owl:DatatypeProperty ;
-                 rdfs:domain :Channel ,
-                             :Measurement ,
-                             :MeasurementSystem ,
-                             :MonitoringProject ,
-                             :Sensor ;
-                 rdfs:range :JSON ;
-                 rdfs:comment "Additional attributes can be passed dynamically as JSON."@de ;
-                 rdfs:label "hasIfcAttribute"@en .
-
-
 ###  https://example.org/mkp/monitoring#hasIfcFile
 :hasIfcFile rdf:type owl:DatatypeProperty ;
             rdfs:domain :MonitoringProject ;
             rdfs:range :IFC ;
             rdfs:label "hasIfcFile"@en .
-
-
-###  https://example.org/mkp/monitoring#hasName
-:hasName rdf:type owl:DatatypeProperty ;
-         rdfs:domain :Channel ,
-                     :Measurement ,
-                     :MeasurementSystem ,
-                     :MonitoringProject ,
-                     :Sensor ;
-         rdfs:range xsd:string ;
-         rdfs:label "hasName"@en .
 
 
 ###  https://example.org/mkp/monitoring#hasObjective
@@ -172,12 +224,12 @@
                                owl:cardinality "1"^^xsd:nonNegativeInteger
                              ] ,
                              [ rdf:type owl:Restriction ;
-                               owl:onProperty :hasIfcAttribute ;
+                               owl:onProperty :Channel_IfcAttribute ;
                                owl:minCardinality "0"^^xsd:nonNegativeInteger
                              ] ,
                              [ rdf:type owl:Restriction ;
-                               owl:onProperty :hasName ;
-                               owl:cardinality "1"^^xsd:nonNegativeInteger
+                               owl:onProperty :Channel_Name ;
+                               owl:minCardinality "0"^^xsd:nonNegativeInteger
                              ] ;
          rdfs:label "Channel"@en .
 
@@ -194,12 +246,12 @@
                                    owl:cardinality "1"^^xsd:nonNegativeInteger
                                  ] ,
                                  [ rdf:type owl:Restriction ;
-                                   owl:onProperty :hasIfcAttribute ;
+                                   owl:onProperty :Measurement_IfcAttribute ;
                                    owl:minCardinality "0"^^xsd:nonNegativeInteger
                                  ] ,
                                  [ rdf:type owl:Restriction ;
-                                   owl:onProperty :hasName ;
-                                   owl:cardinality "1"^^xsd:nonNegativeInteger
+                                   owl:onProperty :Measurement_Name ;
+                                   owl:minCardinality "0"^^xsd:nonNegativeInteger
                                  ] ,
                                  [ rdf:type owl:Restriction ;
                                    owl:onProperty :hasObjective ;
@@ -219,12 +271,12 @@
                                          owl:cardinality "1"^^xsd:nonNegativeInteger
                                        ] ,
                                        [ rdf:type owl:Restriction ;
-                                         owl:onProperty :hasIfcAttribute ;
+                                         owl:onProperty :MeasurementSystem_IfcAttribute ;
                                          owl:minCardinality "0"^^xsd:nonNegativeInteger
                                        ] ,
                                        [ rdf:type owl:Restriction ;
-                                         owl:onProperty :hasName ;
-                                         owl:cardinality "1"^^xsd:nonNegativeInteger
+                                         owl:onProperty :MeasurementSystem_Name ;
+                                         owl:minCardinality "0"^^xsd:nonNegativeInteger
                                        ] ,
                                        [ rdf:type owl:Restriction ;
                                          owl:onProperty :hasOperator ;
@@ -254,7 +306,11 @@
                                          owl:cardinality "1"^^xsd:nonNegativeInteger
                                        ] ,
                                        [ rdf:type owl:Restriction ;
-                                         owl:onProperty :hasIfcAttribute ;
+                                         owl:onProperty :MonitoringProjekt_IfcAttribute ;
+                                         owl:minCardinality "0"^^xsd:nonNegativeInteger
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty :MonitoringProjekt_Name ;
                                          owl:minCardinality "0"^^xsd:nonNegativeInteger
                                        ] ,
                                        [ rdf:type owl:Restriction ;
@@ -263,10 +319,6 @@
                                        ] ,
                                        [ rdf:type owl:Restriction ;
                                          owl:onProperty :hasIfcFile ;
-                                         owl:cardinality "1"^^xsd:nonNegativeInteger
-                                       ] ,
-                                       [ rdf:type owl:Restriction ;
-                                         owl:onProperty :hasName ;
                                          owl:cardinality "1"^^xsd:nonNegativeInteger
                                        ] ;
                    rdfs:label "MonitoringProject"@en .
@@ -293,12 +345,12 @@
                               owl:cardinality "1"^^xsd:nonNegativeInteger
                             ] ,
                             [ rdf:type owl:Restriction ;
-                              owl:onProperty :hasIfcAttribute ;
+                              owl:onProperty :Sensor_IfcAttribute ;
                               owl:minCardinality "0"^^xsd:nonNegativeInteger
                             ] ,
                             [ rdf:type owl:Restriction ;
-                              owl:onProperty :hasName ;
-                              owl:cardinality "1"^^xsd:nonNegativeInteger
+                              owl:onProperty :Sensor_Name ;
+                              owl:minCardinality "0"^^xsd:nonNegativeInteger
                             ] ;
         rdfs:label "Sensor"@en .
 
