@@ -4,13 +4,13 @@
 @prefix xml: <http://www.w3.org/XML/1998/namespace> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix struct: <https://example.org/mkp/structures#> .
+@prefix asbing: <https://w3id.org/asbingowl/core#> .
 @base <https://example.org/mkp/monitoring#> .
 
 <https://example.org/mkp/monitoring> rdf:type owl:Ontology ;
                                       rdfs:comment "Ontology for monitoring in the scope of digital twins."@en ;
                                       rdfs:label "Monitoring Ontology"@en ;
-                                      owl:versionInfo "2.0.0" .
+                                      owl:versionInfo "3.0.0" .
 
 #################################################################
 #    Datatypes
@@ -94,7 +94,7 @@
 ###  https://example.org/mkp/monitoring#Sensor_StructureComponent
 :Sensor_StructureComponent rdf:type owl:ObjectProperty ;
                            rdfs:domain :Sensor ;
-                           rdfs:range <https://w3id.org/asbingowl/core#Bauteil> ;
+                           rdfs:range asbing:Bauteil ;
                            rdfs:label "isLocatedOn"@en .
 
 
@@ -102,12 +102,61 @@
 #    Data properties
 #################################################################
 
+###  https://example.org/mkp/monitoring#Channel_DataProvisionStartDate
+:Channel_DataProvisionStartDate rdf:type owl:DatatypeProperty ;
+                                rdfs:domain :Channel ;
+                                rdfs:range xsd:dateTime ;
+                                rdfs:label "hasDataProvisionStartDate"@en .
+
+
+###  https://example.org/mkp/monitoring#Channel_Datatype
+:Channel_Datatype rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :Channel ;
+                  rdfs:range xsd:string ;
+                  rdfs:label "hasDatatype"@en .
+
+
+###  https://example.org/mkp/monitoring#Channel_Designation
+:Channel_Designation rdf:type owl:DatatypeProperty ;
+                     rdfs:domain :Channel ;
+                     rdfs:range xsd:string ;
+                     rdfs:label "hasDesignation"@en .
+
+
 ###  https://example.org/mkp/monitoring#Channel_IfcAttribute
 :Channel_IfcAttribute rdf:type owl:DatatypeProperty ;
                       rdfs:domain :Channel ;
                       rdfs:range :JSON ;
-                      rdfs:comment "Additional attributes can be passed dynamically as JSON."@de ;
+                      rdfs:comment "Additional attributes can be passed dynamically as JSON."@en ;
                       rdfs:label "hasIfcAttribute"@en .
+
+
+###  https://example.org/mkp/monitoring#Channel_IntervalAggregation
+:Channel_IntervalAggregation rdf:type owl:DatatypeProperty ;
+                             rdfs:domain :Channel ;
+                             rdfs:range xsd:string ;
+                             rdfs:label "hasIntervalAggregation"@en .
+
+
+###  https://example.org/mkp/monitoring#Channel_MeasurementField
+:Channel_MeasurementField rdf:type owl:DatatypeProperty ;
+                          rdfs:domain :Channel ;
+                          rdfs:range xsd:string ;
+                          rdfs:label "hasMeasurementField"@en .
+
+
+###  https://example.org/mkp/monitoring#Channel_MeasurementRate
+:Channel_MeasurementRate rdf:type owl:DatatypeProperty ;
+                         rdfs:domain :Channel ;
+                         rdfs:range xsd:string ;
+                         rdfs:label "hasMeasurementRate"@en .
+
+
+###  https://example.org/mkp/monitoring#Channel_MeasurementResults
+:Channel_MeasurementResults rdf:type owl:DatatypeProperty ;
+                            rdfs:domain :Channel ;
+                            rdfs:range xsd:string ;
+                            rdfs:label "hasMeasurementResults"@en .
 
 
 ###  https://example.org/mkp/monitoring#Channel_Name
@@ -117,12 +166,54 @@
               rdfs:label "hasName"@en .
 
 
+###  https://example.org/mkp/monitoring#Channel_PhysicalSize
+:Channel_PhysicalSize rdf:type owl:DatatypeProperty ;
+                      rdfs:domain :Channel ;
+                      rdfs:range xsd:string ;
+                      rdfs:label "hasPhysicalSize"@en .
+
+
+###  https://example.org/mkp/monitoring#MeasurementSystem_CommissionDate
+:MeasurementSystem_CommissionDate rdf:type owl:DatatypeProperty ;
+                                  rdfs:domain :MeasurementSystem ;
+                                  rdfs:range xsd:dateTime ;
+                                  rdfs:label "hasCommissionDate"@en .
+
+
+###  https://example.org/mkp/monitoring#MeasurementSystem_DataSheets
+:MeasurementSystem_DataSheets rdf:type owl:DatatypeProperty ;
+                              rdfs:domain :MeasurementSystem ;
+                              rdfs:range xsd:string ;
+                              rdfs:label "hasDataSheets"@en .
+
+
+###  https://example.org/mkp/monitoring#MeasurementSystem_DecommissionDate
+:MeasurementSystem_DecommissionDate rdf:type owl:DatatypeProperty ;
+                                    rdfs:domain :MeasurementSystem ;
+                                    rdfs:range xsd:dateTime ;
+                                    rdfs:label "hasDecommissionDate"@en .
+
+
+###  https://example.org/mkp/monitoring#MeasurementSystem_Designation
+:MeasurementSystem_Designation rdf:type owl:DatatypeProperty ;
+                               rdfs:domain :MeasurementSystem ;
+                               rdfs:range xsd:string ;
+                               rdfs:label "hasDesignation"@en .
+
+
 ###  https://example.org/mkp/monitoring#MeasurementSystem_IfcAttribute
 :MeasurementSystem_IfcAttribute rdf:type owl:DatatypeProperty ;
                                 rdfs:domain :MeasurementSystem ;
                                 rdfs:range :JSON ;
-                                rdfs:comment "Additional attributes can be passed dynamically as JSON."@de ;
+                                rdfs:comment "Additional attributes can be passed dynamically as JSON."@en ;
                                 rdfs:label "hasIfcAttribute"@en .
+
+
+###  https://example.org/mkp/monitoring#MeasurementSystem_Manufacturer
+:MeasurementSystem_Manufacturer rdf:type owl:DatatypeProperty ;
+                                rdfs:domain :MeasurementSystem ;
+                                rdfs:range xsd:string ;
+                                rdfs:label "hasManufacturer"@en .
 
 
 ###  https://example.org/mkp/monitoring#MeasurementSystem_Name
@@ -132,11 +223,25 @@
                         rdfs:label "hasName"@en .
 
 
+###  https://example.org/mkp/monitoring#MeasurementSystem_Operator
+:MeasurementSystem_Operator rdf:type owl:DatatypeProperty ;
+                            rdfs:domain :MeasurementSystem ;
+                            rdfs:range xsd:string ;
+                            rdfs:label "hasOperator"@en .
+
+
+###  https://example.org/mkp/monitoring#Measurement_Designation
+:Measurement_Designation rdf:type owl:DatatypeProperty ;
+                         rdfs:domain :Measurement ;
+                         rdfs:range xsd:string ;
+                         rdfs:label "hasDesignation"@en .
+
+
 ###  https://example.org/mkp/monitoring#Measurement_IfcAttribute
 :Measurement_IfcAttribute rdf:type owl:DatatypeProperty ;
                           rdfs:domain :Measurement ;
                           rdfs:range :JSON ;
-                          rdfs:comment "Additional attributes can be passed dynamically as JSON."@de ;
+                          rdfs:comment "Additional attributes can be passed dynamically as JSON."@en ;
                           rdfs:label "hasIfcAttribute"@en .
 
 
@@ -147,12 +252,54 @@
                   rdfs:label "hasName"@en .
 
 
+###  https://example.org/mkp/monitoring#Measurement_Objective
+:Measurement_Objective rdf:type owl:DatatypeProperty ;
+                       rdfs:domain :Measurement ;
+                       rdfs:range xsd:string ;
+                       rdfs:label "hasObjective"@en .
+
+
+###  https://example.org/mkp/monitoring#MonitoringProject_Client
+:MonitoringProject_Client rdf:type owl:DatatypeProperty ;
+                          rdfs:domain :MonitoringProject ;
+                          rdfs:range xsd:string ;
+                          rdfs:label "hasClient"@en .
+
+
+###  https://example.org/mkp/monitoring#MonitoringProject_Contractor
+:MonitoringProject_Contractor rdf:type owl:DatatypeProperty ;
+                              rdfs:domain :MonitoringProject ;
+                              rdfs:range xsd:string ;
+                              rdfs:label "hasContractor"@en .
+
+
+###  https://example.org/mkp/monitoring#MonitoringProject_Designation
+:MonitoringProject_Designation rdf:type owl:DatatypeProperty ;
+                               rdfs:domain :MonitoringProject ;
+                               rdfs:range xsd:string ;
+                               rdfs:label "hasDesignation"@en .
+
+
+###  https://example.org/mkp/monitoring#MonitoringProject_EndOfWork
+:MonitoringProject_EndOfWork rdf:type owl:DatatypeProperty ;
+                             rdfs:domain :MonitoringProject ;
+                             rdfs:range xsd:dateTime ;
+                             rdfs:label "hasEndOfWork"@en .
+
+
 ###  https://example.org/mkp/monitoring#MonitoringProject_IfcAttribute
 :MonitoringProject_IfcAttribute rdf:type owl:DatatypeProperty ;
                                 rdfs:domain :MonitoringProject ;
                                 rdfs:range :JSON ;
-                                rdfs:comment "Additional attributes can be passed dynamically as JSON."@de ;
+                                rdfs:comment "Additional attributes can be passed dynamically as JSON."@en ;
                                 rdfs:label "hasIfcAttribute"@en .
+
+
+###  https://example.org/mkp/monitoring#MonitoringProject_IfcFile
+:MonitoringProject_IfcFile rdf:type owl:DatatypeProperty ;
+                           rdfs:domain :MonitoringProject ;
+                           rdfs:range :IFC ;
+                           rdfs:label "hasIfcFile"@en .
 
 
 ###  https://example.org/mkp/monitoring#MonitoringProject_Name
@@ -162,12 +309,173 @@
                         rdfs:label "hasName"@en .
 
 
+###  https://example.org/mkp/monitoring#MonitoringProject_ProjectManagerClient
+:MonitoringProject_ProjectManagerClient rdf:type owl:DatatypeProperty ;
+                                        rdfs:domain :MonitoringProject ;
+                                        rdfs:range xsd:string ;
+                                        rdfs:label "hasProjectManagerClient"@en .
+
+
+###  https://example.org/mkp/monitoring#MonitoringProject_ProjectManagerContractor
+:MonitoringProject_ProjectManagerContractor rdf:type owl:DatatypeProperty ;
+                                            rdfs:domain :MonitoringProject ;
+                                            rdfs:range xsd:string ;
+                                            rdfs:label "hasProjectManagerContractor"@en .
+
+
+###  https://example.org/mkp/monitoring#MonitoringProject_ProjectNumberClient
+:MonitoringProject_ProjectNumberClient rdf:type owl:DatatypeProperty ;
+                                       rdfs:domain :MonitoringProject ;
+                                       rdfs:range xsd:string ;
+                                       rdfs:label "hasProjectNumberClient"@en .
+
+
+###  https://example.org/mkp/monitoring#MonitoringProject_ProjectNumberContractor
+:MonitoringProject_ProjectNumberContractor rdf:type owl:DatatypeProperty ;
+                                           rdfs:domain :MonitoringProject ;
+                                           rdfs:range xsd:string ;
+                                           rdfs:label "hasProjectNumberContractor"@en .
+
+
+###  https://example.org/mkp/monitoring#MonitoringProject_ProjectPathDocumentsContractor
+:MonitoringProject_ProjectPathDocumentsContractor rdf:type owl:DatatypeProperty ;
+                                                  rdfs:domain :MonitoringProject ;
+                                                  rdfs:range xsd:string ;
+                                                  rdfs:label "hasProjectPathDocumentsContractor"@en .
+
+
+###  https://example.org/mkp/monitoring#MonitoringProject_ProjectPathMeasurementDataContractor
+:MonitoringProject_ProjectPathMeasurementDataContractor rdf:type owl:DatatypeProperty ;
+                                                        rdfs:domain :MonitoringProject ;
+                                                        rdfs:range xsd:string ;
+                                                        rdfs:label "hasProjectPathMeasurementDataContractor"@en .
+
+
+###  https://example.org/mkp/monitoring#MonitoringProject_Reports
+:MonitoringProject_Reports rdf:type owl:DatatypeProperty ;
+                           rdfs:domain :MonitoringProject ;
+                           rdfs:range xsd:string ;
+                           rdfs:label "hasReports"@en .
+
+
+###  https://example.org/mkp/monitoring#MonitoringProject_Duration
+:MonitoringProject_Duration rdf:type owl:DatatypeProperty ;
+                           rdfs:domain :MonitoringProject ;
+                           rdfs:range xsd:string ;
+                           rdfs:label "hasDuration"@en .
+
+
+###  https://example.org/mkp/monitoring#MonitoringProject_ServiceComponent
+:MonitoringProject_ServiceComponent rdf:type owl:DatatypeProperty ;
+                                    rdfs:domain :MonitoringProject ;
+                                    rdfs:range xsd:string ;
+                                    rdfs:label "hasServiceComponent"@en .
+
+
+###  https://example.org/mkp/monitoring#MonitoringProject_StartOfWork
+:MonitoringProject_StartOfWork rdf:type owl:DatatypeProperty ;
+                               rdfs:domain :MonitoringProject ;
+                               rdfs:range xsd:dateTime ;
+                               rdfs:label "hasStartOfWork"@en .
+
+
+###  https://example.org/mkp/monitoring#Sensor_CoordinatesX
+:Sensor_CoordinatesX rdf:type owl:DatatypeProperty ;
+                     rdfs:domain :Sensor ;
+                     rdfs:range xsd:float ;
+                     rdfs:label "hasCoordinatesX"@en .
+
+
+###  https://example.org/mkp/monitoring#Sensor_CoordinatesY
+:Sensor_CoordinatesY rdf:type owl:DatatypeProperty ;
+                     rdfs:domain :Sensor ;
+                     rdfs:range xsd:float ;
+                     rdfs:label "hasCoordinatesY"@en .
+
+
+###  https://example.org/mkp/monitoring#Sensor_CoordinatesZ
+:Sensor_CoordinatesZ rdf:type owl:DatatypeProperty ;
+                     rdfs:domain :Sensor ;
+                     rdfs:range xsd:float ;
+                     rdfs:label "hasCoordinatesZ"@en .
+
+
+###  https://example.org/mkp/monitoring#Sensor_DataSheets
+:Sensor_DataSheets rdf:type owl:DatatypeProperty ;
+                   rdfs:domain :Sensor ;
+                   rdfs:range xsd:string ;
+                   rdfs:label "hasDataSheets"@en .
+
+
+###  https://example.org/mkp/monitoring#Sensor_DesignationAsPerManufacturer
+:Sensor_DesignationAsPerManufacturer rdf:type owl:DatatypeProperty ;
+                                     rdfs:domain :Sensor ;
+                                     rdfs:range xsd:string ;
+                                     rdfs:label "hasDesignationAsPerManufacturer"@en .
+
+
+###  https://example.org/mkp/monitoring#Sensor_EndOfMeasurement
+:Sensor_EndOfMeasurement rdf:type owl:DatatypeProperty ;
+                         rdfs:domain :Sensor ;
+                         rdfs:range xsd:dateTime ;
+                         rdfs:label "hasEndOfMeasurement"@en .
+
+
 ###  https://example.org/mkp/monitoring#Sensor_IfcAttribute
 :Sensor_IfcAttribute rdf:type owl:DatatypeProperty ;
                      rdfs:domain :Sensor ;
                      rdfs:range :JSON ;
-                     rdfs:comment "Additional attributes can be passed dynamically as JSON."@de ;
+                     rdfs:comment "Additional attributes can be passed dynamically as JSON."@en ;
                      rdfs:label "hasIfcAttribute"@en .
+
+
+###  https://example.org/mkp/monitoring#Sensor_InstallationAssembly
+:Sensor_InstallationAssembly rdf:type owl:DatatypeProperty ;
+                             rdfs:domain :Sensor ;
+                             rdfs:range xsd:string ;
+                             rdfs:label "hasInstallationAssembly"@en .
+
+
+###  https://example.org/mkp/monitoring#Sensor_InstallationCompany
+:Sensor_InstallationCompany rdf:type owl:DatatypeProperty ;
+                            rdfs:domain :Sensor ;
+                            rdfs:range xsd:string ;
+                            rdfs:label "hasInstallationCompany"@en .
+
+
+###  https://example.org/mkp/monitoring#Sensor_InstallationDate
+:Sensor_InstallationDate rdf:type owl:DatatypeProperty ;
+                         rdfs:domain :Sensor ;
+                         rdfs:range xsd:dateTime ;
+                         rdfs:label "hasInstallationDate"@en .
+
+
+###  https://example.org/mkp/monitoring#Sensor_InstallerFirstName
+:Sensor_InstallerFirstName rdf:type owl:DatatypeProperty ;
+                           rdfs:domain :Sensor ;
+                           rdfs:range xsd:string ;
+                           rdfs:label "hasInstallerFirstName"@en .
+
+
+###  https://example.org/mkp/monitoring#Sensor_InstallerLastName
+:Sensor_InstallerLastName rdf:type owl:DatatypeProperty ;
+                          rdfs:domain :Sensor ;
+                          rdfs:range xsd:string ;
+                          rdfs:label "hasInstallerLastName"@en .
+
+
+###  https://example.org/mkp/monitoring#Sensor_Manufacturer
+:Sensor_Manufacturer rdf:type owl:DatatypeProperty ;
+                     rdfs:domain :Sensor ;
+                     rdfs:range xsd:string ;
+                     rdfs:label "hasManufacturer"@en .
+
+
+###  https://example.org/mkp/monitoring#Sensor_MeasurementAxis
+:Sensor_MeasurementAxis rdf:type owl:DatatypeProperty ;
+                        rdfs:domain :Sensor ;
+                        rdfs:range xsd:string ;
+                        rdfs:label "hasMeasurementAxis"@en .
 
 
 ###  https://example.org/mkp/monitoring#Sensor_Name
@@ -177,32 +485,39 @@
              rdfs:label "hasName"@en .
 
 
-###  https://example.org/mkp/monitoring#hasContractor
-:hasContractor rdf:type owl:DatatypeProperty ;
-               rdfs:domain :MonitoringProject ;
-               rdfs:range xsd:string ;
-               rdfs:label "hasContractor"@en .
+###  https://example.org/mkp/monitoring#Sensor_Orientation
+:Sensor_Orientation rdf:type owl:DatatypeProperty ;
+                    rdfs:domain :Sensor ;
+                    rdfs:range xsd:string ;
+                    rdfs:label "hasOrientation"@en .
 
 
-###  https://example.org/mkp/monitoring#hasIfcFile
-:hasIfcFile rdf:type owl:DatatypeProperty ;
-            rdfs:domain :MonitoringProject ;
-            rdfs:range :IFC ;
-            rdfs:label "hasIfcFile"@en .
+###  https://example.org/mkp/monitoring#Sensor_SerialNumberAsPerManufacturer
+:Sensor_SerialNumberAsPerManufacturer rdf:type owl:DatatypeProperty ;
+                                      rdfs:domain :Sensor ;
+                                      rdfs:range xsd:string ;
+                                      rdfs:label "hasSerialNumberAsPerManufacturer"@en .
 
 
-###  https://example.org/mkp/monitoring#hasObjective
-:hasObjective rdf:type owl:DatatypeProperty ;
-              rdfs:domain :Measurement ;
-              rdfs:range xsd:string ;
-              rdfs:label "hasObjective"@en .
+###  https://example.org/mkp/monitoring#Sensor_StartOfMeasurement
+:Sensor_StartOfMeasurement rdf:type owl:DatatypeProperty ;
+                           rdfs:domain :Sensor ;
+                           rdfs:range xsd:dateTime ;
+                           rdfs:label "hasStartOfMeasurement"@en .
 
 
-###  https://example.org/mkp/monitoring#hasOperator
-:hasOperator rdf:type owl:DatatypeProperty ;
-             rdfs:domain :MeasurementSystem ;
+###  https://example.org/mkp/monitoring#Sensor_StructureComponentArea
+:Sensor_StructureComponentArea rdf:type owl:DatatypeProperty ;
+                               rdfs:domain :Sensor ;
+                               rdfs:range xsd:string ;
+                               rdfs:label "hasStructureComponentArea"@en .
+
+
+###  https://example.org/mkp/monitoring#Sensor_Type
+:Sensor_Type rdf:type owl:DatatypeProperty ;
+             rdfs:domain :Sensor ;
              rdfs:range xsd:string ;
-             rdfs:label "hasOperator"@en .
+             rdfs:label "hasType"@en .
 
 
 #################################################################
@@ -228,8 +543,40 @@
                                owl:minCardinality "0"^^xsd:nonNegativeInteger
                              ] ,
                              [ rdf:type owl:Restriction ;
+                               owl:onProperty :Channel_DataProvisionStartDate ;
+                               owl:cardinality "1"^^xsd:nonNegativeInteger
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :Channel_Datatype ;
+                               owl:cardinality "1"^^xsd:nonNegativeInteger
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :Channel_Designation ;
+                               owl:cardinality "1"^^xsd:nonNegativeInteger
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :Channel_IntervalAggregation ;
+                               owl:cardinality "1"^^xsd:nonNegativeInteger
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :Channel_MeasurementField ;
+                               owl:cardinality "1"^^xsd:nonNegativeInteger
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :Channel_MeasurementRate ;
+                               owl:cardinality "1"^^xsd:nonNegativeInteger
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :Channel_MeasurementResults ;
+                               owl:cardinality "1"^^xsd:nonNegativeInteger
+                             ] ,
+                             [ rdf:type owl:Restriction ;
                                owl:onProperty :Channel_Name ;
-                               owl:minCardinality "0"^^xsd:nonNegativeInteger
+                               owl:cardinality "1"^^xsd:nonNegativeInteger
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :Channel_PhysicalSize ;
+                               owl:cardinality "1"^^xsd:nonNegativeInteger
                              ] ;
          rdfs:label "Channel"@en .
 
@@ -250,11 +597,15 @@
                                    owl:minCardinality "0"^^xsd:nonNegativeInteger
                                  ] ,
                                  [ rdf:type owl:Restriction ;
-                                   owl:onProperty :Measurement_Name ;
-                                   owl:minCardinality "0"^^xsd:nonNegativeInteger
+                                   owl:onProperty :Measurement_Designation ;
+                                   owl:cardinality "1"^^xsd:nonNegativeInteger
                                  ] ,
                                  [ rdf:type owl:Restriction ;
-                                   owl:onProperty :hasObjective ;
+                                   owl:onProperty :Measurement_Name ;
+                                   owl:cardinality "1"^^xsd:nonNegativeInteger
+                                 ] ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty :Measurement_Objective ;
                                    owl:cardinality "1"^^xsd:nonNegativeInteger
                                  ] ;
              rdfs:label "Measurement"@en .
@@ -275,11 +626,31 @@
                                          owl:minCardinality "0"^^xsd:nonNegativeInteger
                                        ] ,
                                        [ rdf:type owl:Restriction ;
-                                         owl:onProperty :MeasurementSystem_Name ;
-                                         owl:minCardinality "0"^^xsd:nonNegativeInteger
+                                         owl:onProperty :MeasurementSystem_CommissionDate ;
+                                         owl:cardinality "1"^^xsd:nonNegativeInteger
                                        ] ,
                                        [ rdf:type owl:Restriction ;
-                                         owl:onProperty :hasOperator ;
+                                         owl:onProperty :MeasurementSystem_DataSheets ;
+                                         owl:cardinality "1"^^xsd:nonNegativeInteger
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty :MeasurementSystem_DecommissionDate ;
+                                         owl:cardinality "1"^^xsd:nonNegativeInteger
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty :MeasurementSystem_Designation ;
+                                         owl:cardinality "1"^^xsd:nonNegativeInteger
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty :MeasurementSystem_Manufacturer ;
+                                         owl:cardinality "1"^^xsd:nonNegativeInteger
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty :MeasurementSystem_Name ;
+                                         owl:cardinality "1"^^xsd:nonNegativeInteger
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty :MeasurementSystem_Operator ;
                                          owl:cardinality "1"^^xsd:nonNegativeInteger
                                        ] ;
                    rdfs:label "MeasurementSystem"@en .
@@ -310,15 +681,67 @@
                                          owl:minCardinality "0"^^xsd:nonNegativeInteger
                                        ] ,
                                        [ rdf:type owl:Restriction ;
-                                         owl:onProperty :MonitoringProject_Name ;
-                                         owl:minCardinality "0"^^xsd:nonNegativeInteger
-                                       ] ,
-                                       [ rdf:type owl:Restriction ;
-                                         owl:onProperty :hasContractor ;
+                                         owl:onProperty :MonitoringProject_Client ;
                                          owl:cardinality "1"^^xsd:nonNegativeInteger
                                        ] ,
                                        [ rdf:type owl:Restriction ;
-                                         owl:onProperty :hasIfcFile ;
+                                         owl:onProperty :MonitoringProject_Contractor ;
+                                         owl:cardinality "1"^^xsd:nonNegativeInteger
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty :MonitoringProject_Designation ;
+                                         owl:cardinality "1"^^xsd:nonNegativeInteger
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty :MonitoringProject_EndOfWork ;
+                                         owl:cardinality "1"^^xsd:nonNegativeInteger
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty :MonitoringProject_IfcFile ;
+                                         owl:cardinality "1"^^xsd:nonNegativeInteger
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty :MonitoringProject_Name ;
+                                         owl:cardinality "1"^^xsd:nonNegativeInteger
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty :MonitoringProject_ProjectManagerClient ;
+                                         owl:cardinality "1"^^xsd:nonNegativeInteger
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty :MonitoringProject_ProjectManagerContractor ;
+                                         owl:cardinality "1"^^xsd:nonNegativeInteger
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty :MonitoringProject_ProjectNumberClient ;
+                                         owl:cardinality "1"^^xsd:nonNegativeInteger
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty :MonitoringProject_ProjectNumberContractor ;
+                                         owl:cardinality "1"^^xsd:nonNegativeInteger
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty :MonitoringProject_ProjectPathDocumentsContractor ;
+                                         owl:cardinality "1"^^xsd:nonNegativeInteger
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty :MonitoringProject_ProjectPathMeasurementDataContractor ;
+                                         owl:cardinality "1"^^xsd:nonNegativeInteger
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty :MonitoringProject_Reports ;
+                                         owl:cardinality "1"^^xsd:nonNegativeInteger
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty :MonitoringProject_Duration ;
+                                         owl:cardinality "1"^^xsd:nonNegativeInteger
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty :MonitoringProject_ServiceComponent ;
+                                         owl:cardinality "1"^^xsd:nonNegativeInteger
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty :MonitoringProject_StartOfWork ;
                                          owl:cardinality "1"^^xsd:nonNegativeInteger
                                        ] ;
                    rdfs:label "MonitoringProject"@en .
@@ -337,11 +760,11 @@
 ###  https://example.org/mkp/monitoring#Sensor
 :Sensor rdf:type owl:Class ;
         owl:equivalentClass [ rdf:type owl:Restriction ;
-                              owl:onProperty :Sensor_StructureComponent ;
-                              owl:minCardinality "1"^^xsd:nonNegativeInteger
+                              owl:onProperty :Sensor_MeasurementSystem ;
+                              owl:cardinality "1"^^xsd:nonNegativeInteger
                             ] ,
                             [ rdf:type owl:Restriction ;
-                              owl:onProperty :Sensor_MeasurementSystem ;
+                              owl:onProperty :Sensor_StructureComponent ;
                               owl:cardinality "1"^^xsd:nonNegativeInteger
                             ] ,
                             [ rdf:type owl:Restriction ;
@@ -349,15 +772,87 @@
                               owl:minCardinality "0"^^xsd:nonNegativeInteger
                             ] ,
                             [ rdf:type owl:Restriction ;
+                              owl:onProperty :Sensor_CoordinatesX ;
+                              owl:cardinality "1"^^xsd:nonNegativeInteger
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :Sensor_CoordinatesY ;
+                              owl:cardinality "1"^^xsd:nonNegativeInteger
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :Sensor_CoordinatesZ ;
+                              owl:cardinality "1"^^xsd:nonNegativeInteger
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :Sensor_DataSheets ;
+                              owl:cardinality "1"^^xsd:nonNegativeInteger
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :Sensor_DesignationAsPerManufacturer ;
+                              owl:cardinality "1"^^xsd:nonNegativeInteger
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :Sensor_EndOfMeasurement ;
+                              owl:cardinality "1"^^xsd:nonNegativeInteger
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :Sensor_InstallationAssembly ;
+                              owl:cardinality "1"^^xsd:nonNegativeInteger
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :Sensor_InstallationCompany ;
+                              owl:cardinality "1"^^xsd:nonNegativeInteger
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :Sensor_InstallationDate ;
+                              owl:cardinality "1"^^xsd:nonNegativeInteger
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :Sensor_InstallerFirstName ;
+                              owl:cardinality "1"^^xsd:nonNegativeInteger
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :Sensor_InstallerLastName ;
+                              owl:cardinality "1"^^xsd:nonNegativeInteger
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :Sensor_Manufacturer ;
+                              owl:cardinality "1"^^xsd:nonNegativeInteger
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :Sensor_MeasurementAxis ;
+                              owl:cardinality "1"^^xsd:nonNegativeInteger
+                            ] ,
+                            [ rdf:type owl:Restriction ;
                               owl:onProperty :Sensor_Name ;
-                              owl:minCardinality "0"^^xsd:nonNegativeInteger
+                              owl:cardinality "1"^^xsd:nonNegativeInteger
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :Sensor_Orientation ;
+                              owl:cardinality "1"^^xsd:nonNegativeInteger
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :Sensor_SerialNumberAsPerManufacturer ;
+                              owl:cardinality "1"^^xsd:nonNegativeInteger
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :Sensor_StartOfMeasurement ;
+                              owl:cardinality "1"^^xsd:nonNegativeInteger
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :Sensor_StructureComponentArea ;
+                              owl:cardinality "1"^^xsd:nonNegativeInteger
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :Sensor_Type ;
+                              owl:cardinality "1"^^xsd:nonNegativeInteger
                             ] ;
         rdfs:label "Sensor"@en .
 
 
 ###  https://w3id.org/asbingowl/core#Bauteil
-<https://w3id.org/asbingowl/core#Bauteil> rdf:type owl:Class ;
-                                          rdfs:label "StructureComponent"@en .
+asbing:Bauteil rdf:type owl:Class ;
+               rdfs:label "StructureComponent"@en .
 
 
 #################################################################
