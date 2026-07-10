@@ -1,6 +1,8 @@
 # Monitoring Data API & Ontology
 
-This repository contains the public specification of the Monitoring Data API together with the accompanying ontology used for the semantic integration of structural health monitoring data into Digital Twins.
+This repository contains the public specification of the Monitoring Data API together with the accompanying ontology used for the semantic integration of structural health monitoring data into Digital Twins and property tables for monitoring projects as well as sensors.
+
+![visualisation of the ontology](ontology_visualisation.png)
 
 The repository is intended as a reference implementation accompanying the publication:
 
@@ -12,7 +14,11 @@ The repository is intended as a reference implementation accompanying the public
 
 ```txt
 .
+├── BIM_Merkmalstabellen_Stand_202607.pdf
+│
 ├── mkp_data_api.yml
+│
+├── ontology_visualisation.png
 │
 ├── ontology.ttl
 │
