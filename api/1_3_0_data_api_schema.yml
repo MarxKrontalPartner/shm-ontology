@@ -1,0 +1,571 @@
+openapi: 3.0.3
+info:
+  title: MKP Data API
+  version: 1.3.0
+  description: API for accessing data from structural health monitoring systems.
+paths:
+  /api/v1/projects/:
+    get:
+      operationId: projects_list
+      description: List and retrieve projects available to the authenticated tenant.
+      summary: List all projects available to the authenticated tenant
+      tags:
+      - Projects
+      security:
+      - ApiKeyAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Project'
+          description: ''
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal server error
+  /api/v1/projects/{id}/:
+    get:
+      operationId: projects_retrieve
+      description: List and retrieve projects available to the authenticated tenant.
+      summary: Retrieve a project
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this project.
+        required: true
+      tags:
+      - Projects
+      security:
+      - ApiKeyAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Project'
+          description: ''
+        '401':
+          description: Unauthorized
+        '404':
+          description: Project not found
+        '500':
+          description: Internal server error
+  /api/v1/projects/{project_id}/aggregate/:
+    post:
+      operationId: aggregateData
+      description: Returns aggregated time series data for the requested time range,
+        channel selection, aggregation functions and time bucket. If 'channels' or
+        'aggregation_functions' is empty, all are used.
+      summary: Query aggregated time series data for a project
+      parameters:
+      - in: query
+        name: format
+        schema:
+          type: string
+          enum:
+          - csv
+          - json
+      - in: path
+        name: project_id
+        schema:
+          type: string
+          format: uuid
+        description: Unique identifier of the project to query.
+        required: true
+      tags:
+      - Data
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DataAggregateRequest'
+            examples:
+              AggregateQuery:
+                value:
+                  max_data_points: 500000
+                  start_time: '2026-01-01T00:00:00Z'
+                  end_time: '2026-01-01T01:00:00Z'
+                  channels:
+                  - sensor_1.temperature
+                  aggregation_functions:
+                  - min
+                  - max
+                  - avg
+                  time_interval: 15m
+                summary: Aggregate query
+        required: true
+      security:
+      - ApiKeyAuth: []
+      responses:
+        '200':
+          description: Aggregated time series data
+        '206':
+          description: Partial aggregated time series data
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Project not found
+        '406':
+          description: Unsupported media type
+        '409':
+          description: Schema not synced yet
+        '422':
+          description: Unprocessable entity
+        '500':
+          description: Internal server error
+  /api/v1/projects/{project_id}/channels/:
+    get:
+      operationId: projects_channels_list
+      description: List and retrieve channels available to the authenticated tenant.
+      summary: List all channels for a project
+      parameters:
+      - in: path
+        name: project_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - Channels
+      security:
+      - ApiKeyAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Channel'
+          description: ''
+        '401':
+          description: Unauthorized
+        '404':
+          description: Project not found
+        '500':
+          description: Internal server error
+  /api/v1/projects/{project_id}/channels/{id}/:
+    get:
+      operationId: projects_channels_retrieve
+      description: List and retrieve channels available to the authenticated tenant.
+      summary: Retrieve a channel
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: project_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - Channels
+      security:
+      - ApiKeyAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Channel'
+          description: ''
+        '401':
+          description: Unauthorized
+        '404':
+          description: Project or channel not found
+        '500':
+          description: Internal server error
+  /api/v1/projects/{project_id}/latest/:
+    post:
+      operationId: latestData
+      description: Returns the most recent data point for each requested channel.
+        If 'channels' is empty, all channels are queried. Each contributing table
+        returns at most one row; the response follows the same columnar shape as the
+        query endpoint.
+      summary: Query the latest time series data point per channel for a project
+      parameters:
+      - in: query
+        name: format
+        schema:
+          type: string
+          enum:
+          - csv
+          - json
+      - in: path
+        name: project_id
+        schema:
+          type: string
+          format: uuid
+        description: Unique identifier of the project to query.
+        required: true
+      tags:
+      - Data
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DataLatestRequest'
+            examples:
+              LatestByChannelName:
+                value:
+                  channels:
+                  - topic.channel
+                  - sensor_1.acceleration_x
+                summary: Latest by channel name
+              LatestByChannelId:
+                value:
+                  channels:
+                  - 12345678-abcd-1234-abcd-123456789abc
+                summary: Latest by channel id
+              LatestForAllChannels:
+                value:
+                  channels: []
+                summary: Latest for all channels
+      security:
+      - ApiKeyAuth: []
+      responses:
+        '200':
+          description: Latest time series data
+        '206':
+          description: Partial latest time series data
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Project not found
+        '406':
+          description: Unsupported media type
+        '409':
+          description: Schema not synced yet
+        '422':
+          description: Unprocessable entity
+        '500':
+          description: Internal server error
+  /api/v1/projects/{project_id}/query/:
+    post:
+      operationId: queryData
+      description: Returns time series data for the requested time range and channel
+        selection. If 'channels' is empty, all channels are queried.
+      summary: Query time series data for a project
+      parameters:
+      - in: query
+        name: format
+        schema:
+          type: string
+          enum:
+          - csv
+          - json
+      - in: path
+        name: project_id
+        schema:
+          type: string
+          format: uuid
+        description: Unique identifier of the project to query.
+        required: true
+      tags:
+      - Data
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DataQueryRequest'
+            examples:
+              Channel-basedQuery(name):
+                value:
+                  max_data_points: 500000
+                  start_time: '2026-01-01T00:00:00Z'
+                  end_time: '2026-01-01T01:00:00Z'
+                  channels:
+                  - topic.channel
+                  - sensor_1.acceleration_x
+                  - sensor_1.acceleration_y
+                  - sensor_2.acceleration_x
+                summary: Channel-based query (name)
+              Channel-basedQuery(id):
+                value:
+                  max_data_points: 500000
+                  start_time: '2026-01-01T00:00:00Z'
+                  end_time: '2026-01-01T01:00:00Z'
+                  channels:
+                  - channel_id
+                  - 12345678-abcd-1234-abcd-123456789abc
+                  - '...'
+                summary: Channel-based query (id)
+              AllChannelsQuery:
+                value:
+                  max_data_points: 500000
+                  start_time: '2026-01-01T00:00:00Z'
+                  end_time: '2026-01-01T01:00:00Z'
+                  channels: []
+                summary: All channels query
+        required: true
+      security:
+      - ApiKeyAuth: []
+      responses:
+        '200':
+          description: Time series data
+        '206':
+          description: Partial time series data
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Project not found
+        '406':
+          description: Unsupported media type
+        '409':
+          description: Schema not synced yet
+        '422':
+          description: Unprocessable entity
+        '500':
+          description: Internal server error
+  /api/v1/projects/{project_id}/topics/:
+    get:
+      operationId: projects_topics_list
+      description: List and retrieve topics available to the authenticated tenant.
+      summary: List all topics for a project
+      parameters:
+      - in: path
+        name: project_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - Topics
+      security:
+      - ApiKeyAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Topic'
+          description: ''
+        '401':
+          description: Unauthorized
+        '404':
+          description: Project not found
+        '500':
+          description: Internal server error
+  /api/v1/projects/{project_id}/topics/{id}/:
+    get:
+      operationId: projects_topics_retrieve
+      description: List and retrieve topics available to the authenticated tenant.
+      summary: Retrieve a topic
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: project_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - Topics
+      security:
+      - ApiKeyAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Topic'
+          description: ''
+        '401':
+          description: Unauthorized
+        '404':
+          description: Project or topic not found
+        '500':
+          description: Internal server error
+components:
+  schemas:
+    AggregationFunctionsEnum:
+      enum:
+      - min
+      - max
+      - avg
+      type: string
+      description: |-
+        * `min` - min
+        * `max` - max
+        * `avg` - avg
+    Channel:
+      type: object
+      description: Serializer for Channel model.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 255
+        unit:
+          type: string
+          maxLength: 10
+        physical_quantity:
+          type: string
+          maxLength: 50
+        topics:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+          description: |-
+            Return only the channel's topics belonging to the requested project.
+
+            A channel's underlying database can be shared across projects, so its
+            full set of topics may include topics from other projects.
+          readOnly: true
+      required:
+      - id
+      - name
+      - topics
+    DataAggregateRequest:
+      type: object
+      description: Request serializer for aggregated time-series data queries.
+      properties:
+        channels:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            description: Channel in '<topic>.<channel>' format or as a channel UUID.
+          description: List of channels as '<topic>.<channel>' names or UUIDs. Empty
+            list means all channels.
+        start_time:
+          type: string
+          format: date-time
+        end_time:
+          type: string
+          format: date-time
+        max_data_points:
+          type: integer
+          maximum: 500000
+          minimum: 1
+          default: 500000
+          description: Maximum number of data points to return. Defaults to 500000.
+            Cannot exceed 500000.
+        aggregation_functions:
+          type: array
+          items:
+            $ref: '#/components/schemas/AggregationFunctionsEnum'
+          description: 'Aggregation functions to apply per channel. Allowed: [''min'',
+            ''max'', ''avg'']. Empty list means all functions.'
+        time_interval:
+          type: string
+          minLength: 1
+          description: Kusto bin interval (e.g. '15m', '1h', '0.5h'). Positive number
+            followed by one of s, m, h, d.
+      required:
+      - end_time
+      - start_time
+      - time_interval
+    DataLatestRequest:
+      type: object
+      description: Request serializer for latest time-series data queries.
+      properties:
+        channels:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            description: Channel in '<topic>.<channel>' format or as a channel UUID.
+          description: List of channels as '<topic>.<channel>' names or UUIDs. Empty
+            list means all channels.
+    DataQueryRequest:
+      type: object
+      description: Request serializer for time-series data queries.
+      properties:
+        channels:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            description: Channel in '<topic>.<channel>' format or as a channel UUID.
+          description: List of channels as '<topic>.<channel>' names or UUIDs. Empty
+            list means all channels.
+        start_time:
+          type: string
+          format: date-time
+        end_time:
+          type: string
+          format: date-time
+        max_data_points:
+          type: integer
+          maximum: 500000
+          minimum: 1
+          default: 500000
+          description: Maximum number of data points to return. Defaults to 500000.
+            Cannot exceed 500000.
+      required:
+      - end_time
+      - start_time
+    Project:
+      type: object
+      description: Serializer for Project model.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 255
+      required:
+      - id
+      - name
+    Topic:
+      type: object
+      description: Serializer for Topic model.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 255
+      required:
+      - id
+      - name
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: Unified API key. Admin keys grant full access; tenant keys are
+        restricted to read-only methods.
+servers:
+- url: https://data.dev.marxkrontal.com
+tags:
+- name: Projects
+  description: Project management and metadata
+- name: Topics
+  description: Topics and sensors in monitoring data
+- name: Channels
+  description: Channels and signal definitions
+- name: Data
+  description: Accessing monitoring data
